@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoJourney - Booking Confirmation</title>
+  <style>
+    :root {
+      --primary: #01d28e;
+      --secondary: #1089ff;
+      --dark: #000000;
+      --light: #f8f9fa;
+      --gray: #6c757d;
+      --success: #28a745;
+      --danger: #dc3545;
+      --warning: #ffc107;
+    }
+    
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background-color: var(--light);
+      color: var(--dark);
+      margin: 0;
+      padding: 0;
+    }
+    
+    .booking-container {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+    
+    .section-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .section-header h2 {
+      color: var(--dark);
+      font-size: 28px;
+      font-weight: 600;
+    }
+    
+    .section-header span {
+      color: var(--primary);
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    
+    .booking-box {
+      background-color: white;
+      border-radius: 5px;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+    
+    .box-header {
+      background-color: var(--secondary);
+      color: white;
+      padding: 20px;
+    }
+    
+    .box-header h3 {
+      margin: 0;
+      font-size: 24px;
+    }
+    
+    .box-body {
+      padding: 30px;
+    }
+    
+    .success-icon {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    
+    .success-icon svg {
+      width: 80px;
+      height: 80px;
+      fill: var(--success);
+    }
+    
+    .confirmation-message {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .confirmation-message h4 {
+      color: var(--success);
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+    
+    .confirmation-message p {
+      font-size: 16px;
+      color: var(--gray);
+    }
+    
+    .booking-details {
+      border: 1px solid #e9ecef;
+      border-radius: 5px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #e9ecef;
+    }
+    
+    .detail-row:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    
+    .detail-label {
+      font-weight: 500;
+      color: var(--gray);
+    }
+    
+    .detail-value {
+      font-weight: 600;
+      text-align: right;
+    }
+    
+    .vehicle-summary {
+      display: flex;
+      align-items: center;
+      background-color: #f8f9fa;
+      border-radius: 5px;
+      padding: 15px;
+      margin-bottom: 30px;
+    }
+    
+    .vehicle-image {
+      width: 120px;
+      height: 80px;
+      background-color: #e9ecef;
+      margin-right: 20px;
+      border-radius: 3px;
+      background-size: cover;
+      background-position: center;
+    }
+    
+    .vehicle-info h4 {
+      margin: 0 0 5px;
+      font-size: 18px;
+    }
+    
+    .vehicle-features {
+      display: flex;
+      margin-top: 10px;
+    }
+    
+    .feature {
+      display: flex;
+      align-items: center;
+      margin-right: 15px;
+      font-size: 14px;
+      color: var(--gray);
+    }
+    
+    .feature svg {
+      width: 16px;
+      height: 16px;
+      margin-right: 5px;
+      fill: var(--secondary);
+    }
+    
+    .total-amount {
+      background-color: #f8f9fa;
+      border-radius: 5px;
+      padding: 15px;
+      text-align: right;
+    }
+    
+    .amount-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    
+    .amount-row.total {
+      border-top: 1px solid #dee2e6;
+      padding-top: 10px;
+      margin-top: 10px;
+      font-weight: 600;
+      font-size: 18px;
+    }
+    
+    .button-group {
+      text-align: center;
+      margin-top: 30px;
+    }
+    
+    .btn {
+      display: inline-block;
+      font-weight: 500;
+      text-align: center;
+      vertical-align: middle;
+      cursor: pointer;
+      border: 1px solid transparent;
+      padding: 12px 30px;
+      font-size: 16px;
+      line-height: 1.5;
+      border-radius: 4px;
+      transition: all 0.3s;
+      margin: 0 10px;
+    }
+    
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background-color: #00b377;
+      border-color: #00b377;
+    }
+    
+    .btn-outline {
+      background-color: transparent;
+      border-color: var(--gray);
+      color: var(--gray);
+    }
+    
+    .btn-outline:hover {
+      background-color: var(--gray);
+      color: white;
+    }
+    
+    /* Tabs System */
+    .booking-tabs {
+      display: flex;
+      border-bottom: 1px solid #dee2e6;
+      margin-bottom: 20px;
+    }
+    
+    .tab-item {
+      padding: 12px 20px;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+    
+    .tab-item.active {
+      border-bottom-color: var(--primary);
+      color: var(--primary);
+    }
+    
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+    
+    /* Add-ons section */
+    .add-on-item {
+      display: flex;
+      align-items: center;
+      border: 1px solid #e9ecef;
+      border-radius: 5px;
+      padding: 15px;
+      margin-bottom: 15px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .add-on-item:hover {
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .add-on-checkbox {
+      margin-right: 15px;
+    }
+    
+    .add-on-info {
+      flex: 1;
+    }
+    
+    .add-on-info h4 {
+      margin: 0 0 5px;
+      font-size: 16px;
+    }
+    
+    .add-on-info p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--gray);
+    }
+    
+    .add-on-price {
+      font-weight: 600;
+      color: var(--primary);
+    }
+    
+    /* Review step */
+    .steps-container {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 30px;
+    }
+    
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+    }
+    
+    .step-number {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: var(--light);
+      border: 2px solid var(--gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    
+    .step-number.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+    
+    .step-number.completed {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+    
+    .step-title {
+      font-size: 14px;
+      color: var(--gray);
+      text-align: center;
+    }
+    
+    .step-title.active {
+      color: var(--primary);
+      font-weight: 500;
+    }
+    
+    .step-connector {
+      flex: 1;
+      height: 2px;
+      background-color: var(--gray);
+      margin-top: 15px;
+    }
+    
+    .step-connector.active {
+      background-color: var(--primary);
+    }
+    
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+    
+    .modal-content {
+      background-color: white;
+      margin: 10% auto;
+      padding: 20px;
+      border-radius: 5px;
+      max-width: 500px;
+      position: relative;
+    }
+    
+    .close-button {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .detail-row {
+        flex-direction: column;
+      }
+      
+      .detail-value {
+        text-align: left;
+        margin-top: 5px;
+      }
+      
+      .vehicle-summary {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .vehicle-image {
+        margin-right: 0;
+        margin-bottom: 15px;
+      }
+      
+      .vehicle-features {
+        justify-content: center;
+      }
+      
+      .button-group .btn {
+        display: block;
+        margin: 10px 0;
+      }
+      
+      .steps-container {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="booking-container">
+    <!-- Progress Steps -->
+    <div class="steps-container">
+      <div class="step-item">
+        <div class="step-number completed">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </div>
+        <div class="step-title">Vehicle Selection</div>
+      </div>
+      <div class="step-connector active"></div>
+      <div class="step-item">
+        <div class="step-number completed">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </div>
+        <div class="step-title">Personal Details</div>
+      </div>
+      <div class="step-connector active"></div>
+      <div class="step-item">
+        <div class="step-number completed">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </div>
+        <div class="step-title">Add-ons</div>
+      </div>
+      <div class="step-connector active"></div>
+      <div class="step-item">
+        <div class="step-number active">4</div>
+        <div class="step-title active">Confirmation</div>
+      </div>
+    </div>
+    
+    <div class="section-header">
+      <span>Thank you</span>
+      <h2>Booking Confirmation</h2>
+    </div>
+    
+    <!-- Confirmation Box -->
+    <div class="booking-box">
+      <div class="box-header">
+        <h3>Booking Confirmed</h3>
+      </div>
+      <div class="box-body">
+        <div class="success-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M0 0h24v24H0V0z" fill="none"/>
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm4.59-12.42L10 14.17l-2.59-2.58L6 13l4 4 8-8z"/>
+          </svg>
+        </div>
+        
+        <div class="confirmation-message">
+          <h4>Your booking has been confirmed!</h4>
+          <p>Booking Reference: <strong>AJ-245789</strong></p>
+          <p>A confirmation has been sent to your email: <strong>customer@example.com</strong></p>
+        </div>
+        
+        <div class="booking-tabs">
+          <div class="tab-item active" data-tab="details">Booking Details</div>
+          <div class="tab-item" data-tab="pickup">Pickup Instructions</div>
+          <div class="tab-item" data-tab="policy">Cancellation Policy</div>
+        </div>
+        
+        <!-- Details Tab -->
+        <div class="tab-content active" id="details-tab">
+          <div class="vehicle-summary">
+            <div class="vehicle-image" style="background-image: url('images/car-1.jpg');"></div>
+            <div class="vehicle-info">
+              <h4>Mercedes S-Class</h4>
+              <div class="vehicle-price">₹20,000 <span>/day</span></div>
+              <div class="vehicle-features">
+                <div class="feature">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M0 0h24v24H0V0z" fill="none"/>
+                    <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.85 7h10.29l1.08 3.11H5.77L6.85 7zM19 17H5v-5h14v5z"/>
+                    <circle cx="7.5" cy="14.5" r="1.5"/>
+                    <circle cx="16.5" cy="14.5" r="1.5"/>
+                  </svg>
+                  <span>Automatic</span>
+                </div>
+                <div class="feature">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M0 0h24v24H0V0z" fill="none"/>
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-5-9h10v2H7z"/>
+                  </svg>
+                  <span>5 Seats</span>
+                </div>
+                <div class="feature">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M0 0h24v24H0V0z" fill="none"/>
+                    <path d="M20.38 8.57l-1.23 1.85a8 8 0 0 1-.22 7.58H5.07A8 8 0 0 1 15.58 6.85l1.85-1.23A10 10 0 0 0 3.35 19a2 2 0 0 0 1.72 1h13.85a2 2 0 0 0 1.74-1 10 10 0 0 0-.27-10.44z"/>
+                    <path d="M10.59 15.41a2 2 0 0 0 2.83 0l5.66-8.49-8.49 5.66a2 2 0 0 0 0 2.83z"/>
+                  </svg>
+                  <span>AC</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="booking-details">
+            <div class="detail-row">
+              <div class="detail-label">Pick-up Date & Time</div>
+              <div class="detail-value">April 20, 2025 at 10:00 AM</div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-label">Drop-off Date & Time</div>
+              <div class="detail-value">April 22, 2025 at 10:00 PM</div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-label">Pick-up Location</div>
+              <div class="detail-value">Mumbai Airport, Terminal 2</div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-label">Drop-off Location</div>
+              <div class="detail-value">Bandra East</div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-label">Duration</div>
+              <div class="detail-value">2 Days</div>
+            </div>
+          </div>
+          
+          <div class="total-amount">
+            <div class="amount-row">
+              <div>Base Rate (2 days × ₹20,000)</div>
+              <div>₹40,000</div>
+            </div>
+            <div class="amount-row">
+              <div>Insurance</div>
+              <div>₹2,000</div>
+            </div>
+            <div class="amount-row">
+              <div>Premium GPS</div>
+              <div>₹500</div>
+            </div>
+            <div class="amount-row">
+              <div>Airport Fee</div>
+              <div>₹1,000</div>
+            </div>
+            <div class="amount-row">
+              <div>GST (18%)</div>
+              <div>₹7,830</div>
+            </div>
+            <div class="amount-row total">
+              <div>Total Amount</div>
+              <div>₹51,330</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Pickup Instructions Tab -->
+        <div class="tab-content" id="pickup-tab">
+          <div class="booking-details">
+            <div class="detail-row">
+              <div class="detail-label">Location Address</div>
+              <div class="detail-value">AutoJourney Premium Kiosk, Mumbai Airport, Terminal 2</div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-label">Contact Number</div>
+              <div class="detail-value">+91 8779594282</div>
+            </div>
+          </div>
+          
+          <h4>How to reach our kiosk:</h4>
+          <ol>
+            <li>After exiting airport arrivals, follow signs for "Car Rentals"</li>
+            <li>Our kiosk is located at Gate 3 of the arrivals section</li>
+            <li>Look for the AutoJourney logo</li>
+            <li>Our representative will be waiting with your name card</li>
+          </ol>
+          
+          <h4>Required Documents:</h4>
+          <ul>
+            <li>Valid Driver's License</li>
+            <li>ID Proof (Aadhar Card/Passport)</li>
+            <li>Credit card used for booking</li>
+            <li>Booking confirmation (print or digital)</li>
+          </ul>
+          
+          <h4>Vehicle handover process:</h4>
+          <ol>
+            <li>Document verification (5 minutes)</li>
+            <li>Security deposit verification (2 minutes)</li>
+            <li>Vehicle inspection with our agent (5 minutes)</li>
+            <li>Key handover and vehicle features explanation (5 minutes)</li>
+          </ol>
+          
+          <div style="background-color: #fff3cd; border-left: 4px solid #ffc107; padding: 10px; margin-top: 20px;">
+            <p style="margin: 0; color: #856404;"><strong>Note:</strong> Please arrive at least 30 minutes before your scheduled pickup time to complete all formalities smoothly.</p>
+          </div>
+        </div>
+        
+        <!-- Cancellation Policy Tab -->
+        <div class="tab-content" id="policy-tab">
+          <h4>Cancellation Policy</h4>
+          <div class="booking-details">
+            <div class="detail-row">
+              <div class="detail-label">More than 48 hours before pickup</div>
+              <div class="detail-value">Full refund</div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-label">24-48 hours before pickup</div>
+              <div class="detail-value">75% refund</div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-label">12-24 hours before pickup</div>
+              <div class="detail-value">50% refund</div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-label">Less than 12 hours before pickup</div>
+              <div class="detail-value">No refund</div>
+            </div>
+          </div>
+          
+          <h4>Modification Policy</h4>
+          <p>You can modify your booking details up to 24 hours before the scheduled pickup time, subject to vehicle availability and any price differences.</p>
+          
+          <h4>Early Return Policy</h4>
+          <p>If you return the vehicle earlier than the booked duration, a refund may be provided at a prorated amount, less a ₹1,000 early return processing fee.</p>
+          
+          <h4>Late Return Policy</h4>
+          <p>Late returns will be charged at 150% of the daily rate for each additional day or part thereof. Please inform us in advance if you expect to be late.</p>
+          
+          <div style="background-color: #d4edda; border-left: 4px solid #28a745; padding: 10px; margin-top: 20px;">
+            <p style="margin: 0; color: #155724;"><strong>Need to make changes?</strong> Contact our customer support at +91 8779594282 or email us at support@autojourney.com</p>
+          </div>
+        </div>
+        
+        <div class="button-group">
+          <button class="btn btn-primary" id="download-invoice">Download Invoice</button>
+          <button class="btn btn-outline" id="manage-booking">Manage Booking</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Add-ons Section -->
+    <div class="booking-box">
+      <div class="box-header">
+        <h3>Enhance Your Rental Experience</h3>
+      </div>
+      <div class="box-body">
+        <p>Consider these add-ons to make your journey even more comfortable:</p>
+        
+        <div class="add-on-item">
+          <input type="checkbox" class="add-on-checkbox" id="addon1">
+          <div class="add-on-info">
+            <h4>Chauffeur Service</h4>
+            <p>Professional driver for your entire rental period</p>
+          </div>
+          <div class="add-on-price">₹5,000/day</div>
+        </div>
+        
+        <div class="add-on-item">
+          <input type="checkbox" class="add-on-checkbox" id="addon2">
+          <div class="add-on-info">
+            <h4>Premium Fuel Package</h4>
+            <p>Return the car with any fuel level without additional charges</p>
+          </div>
+          <div class="add-on-price">₹2,500</div>
+        </div>
+        
+        <div class="add-on-item">
+          <input type="checkbox" class="add-on-checkbox" id="addon3">
+          <div class="add-on-info">
+            <h4>Luxury Welcome Kit</h4>
+            <p>Includes refreshments, Wi-Fi hotspot, and luxury travel amenities</p>
+          </div>
+          <div class="add-on-price">₹1,800</div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 20px;">
+          <button class="btn btn-primary" id="add-services">Add Selected Services</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Mobile App Promotion -->
+    <div class="booking-box">
+      <div class="box-header">
+        <h3>Download Our Mobile App</h3>
+      </div>
+      <div class="box-body" style="display: flex; flex-wrap: wrap; align-items: center;">
+        <div style="flex: 1; min-width: 200px; margin-right: 20px;">
+          <h4>Manage your bookings on the go!</h4>
+          <ul style="padding-left: 20px;">
+            <li>Unlock your car with your phone</li>
+            <li>Extend your rental period anytime</li>
+            <li>24/7 roadside assistance at your fingertips</li>
+            <li>Exclusive mobile-only discounts</li>
+          </ul>
+          <div style="margin-top: 15px;">
+            <img src="/api/placeholder/120/40" alt="App Store" style="margin-right: 10px;">
+            <img src="/api/placeholder/120/40" alt="Google Play">
+          </div>
+        </div>
+        <div style="flex: 1; min-width: 200px; text-align: center;">
+          <img src="/api/placeholder/200/300" alt="Mobile App" style="max-width: 200px;">
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Invoice Modal -->
+  <div class="modal" id="invoice-modal">
+    <div class="modal-content">
+      <span class="close-button">&times;</span>
+      <h3>Invoice Details</h3>
+      <p>Your invoice has been generated and is ready for download.</p>
+      <p>Invoice Number: <strong>INV-28795</strong></p>
+      <div style="text-align: center; margin-top: 20px;">
+        <button class="btn btn-primary">Download PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tab functionality
+    document.querySelectorAll('.tab-item').forEach(tab => {
+      tab.addEventListener('click', function() {
+        // Remove active class from all tabs
+        document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        
+        // Add active class to clicked tab and corresponding content
+        this.classList.add('active');
+        document.getElementById(this.dataset.tab + '-tab').classList.add('active');
+      });
+    });
+    
+    // Modal functionality
+    const invoiceModal = document.getElementById('invoice-modal');
+    const downloadBtn = document.getElementById('download-invoice');
+    const closeBtn = document.querySelector('.close-button');
+    
+    downloadBtn.addEventListener('click', function() {
+      invoiceModal.style.display = 'block';
+    });
+    
+    closeBtn.addEventListener('click', function() {
+      invoiceModal.style.display = 'none';
+    });
+    
+    window.addEventListener('click', function(event) {
+      if (event.target === invoiceModal) {
+        invoiceModal.style.display = 'none';
+      }
+    });
+    
+    // Add-on selection
+    document.querySelectorAll('.add-on-item').forEach(item => {
+      item.addEventListener('click', function(e) {
+        if (e.target.type !== 'checkbox') {
+          const checkbox = this.querySelector('.add-on-checkbox');
+          checkbox.checked = !checkbox.checked;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
